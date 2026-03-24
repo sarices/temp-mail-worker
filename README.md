@@ -4,6 +4,9 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![Cloudflare Workers](https://img.shields.io/badge/runtime-Cloudflare%20Workers-orange.svg)](https://workers.cloudflare.com/)
 [![TypeScript](https://img.shields.io/badge/language-TypeScript-blue.svg)](https://www.typescriptlang.org/)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/sarices/temp-mail-worker)
+
+> 可通过上方按钮快速初始化到 Cloudflare。正式用于 production 前，仍需配置真实 D1、`API_AUTH_SECRET`、数据库 migration 与域名 / 路由策略。
 
 一个基于 **Cloudflare Workers + Email Routing + D1** 的临时邮件接收服务。
 

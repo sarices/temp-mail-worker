@@ -4,6 +4,9 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![Cloudflare Workers](https://img.shields.io/badge/runtime-Cloudflare%20Workers-orange.svg)](https://workers.cloudflare.com/)
 [![TypeScript](https://img.shields.io/badge/language-TypeScript-blue.svg)](https://www.typescriptlang.org/)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/sarices/temp-mail-worker)
+
+> Use the button above to bootstrap this project on Cloudflare quickly. Before a real production deployment, you still need to configure a real D1 database, `API_AUTH_SECRET`, database migrations, and your domain/routing strategy.
 
 A lightweight temporary mail receiver built with **Cloudflare Workers + Email Routing + D1**.
 
