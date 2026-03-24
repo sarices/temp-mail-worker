@@ -1,0 +1,30 @@
+name = "temp-mail-worker"
+main = "src/index.ts"
+compatibility_date = "2025-09-06"
+
+[vars]
+API_AUTH_SECRET = "change-me-in-dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "temp-mail-worker-dev"
+database_id = "local-dev-placeholder"
+preview_database_id = "local-preview-placeholder"
+migrations_dir = "migrations"
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "temp-mail-worker-staging"
+database_id = "staging-database-id-placeholder"
+preview_database_id = "staging-preview-database-id-placeholder"
+migrations_dir = "migrations"
+
+[env.production.vars]
+API_AUTH_SECRET = "change-me-in-production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "temp-mail-worker-production"
+database_id = "production-placeholder"
+preview_database_id = "production-preview-placeholder"
+migrations_dir = "migrations"

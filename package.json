@@ -1,0 +1,32 @@
+{
+  "name": "temp-mail-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "d1:migrate:local": "wrangler d1 migrations apply DB --local",
+    "d1:reset:local": "wrangler d1 execute DB --local --file migrations/0001_init_emails.sql",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests vitest.config.ts eslint.config.js --ext .ts,.js",
+    "format": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{js,json,ts}\"",
+    "format:write": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{js,json,ts}\"",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "postal-mime": "^2.4.4"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.8.22",
+    "@cloudflare/workers-types": "^4.20250301.0",
+    "@typescript-eslint/eslint-plugin": "^8.28.0",
+    "@typescript-eslint/parser": "^8.28.0",
+    "eslint": "^9.23.0",
+    "eslint-config-prettier": "^10.1.1",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9",
+    "wrangler": "^4.7.1"
+  }
+}
