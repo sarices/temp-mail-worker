@@ -34,21 +34,6 @@
 
 如果你需要的是一个轻量邮件捕获后端，这个项目适合作为起点；如果你需要的是完整邮件平台能力，那么它当前的目标范围会刻意偏小。
 
-## 项目预览
-
-当前仓库暂未补充正式截图。对外发布前，建议将截图放到 `docs/screenshots/` 后替换下列占位：
-
-```md
-![API List](docs/screenshots/api-list.png)
-![API Detail](docs/screenshots/api-detail.png)
-```
-
-建议优先补充：
-
-- Worker API 调试截图
-- Cloudflare Dashboard / Email Routing 配置截图（注意打码）
-- 邮件列表 / 详情接口调用结果截图
-
 ## 特性
 
 - 入站邮件接收（Email Worker）

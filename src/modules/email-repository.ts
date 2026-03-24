@@ -26,31 +26,31 @@ export async function insertEmail(
   record: NewEmailRecord,
 ): Promise<{ inserted: boolean; duplicateMessageId: boolean }> {
   try {
-    await env.DB.prepare(
+    const statement = env.DB.prepare(
       `INSERT INTO emails (
         id, message_id, from_email, from_name, to_email, subject,
         text_content, html_content, text_preview, received_at, sent_at,
         has_attachments, attachment_count, headers_json, created_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    )
-      .bind(
-        record.id,
-        record.messageId,
-        record.fromEmail,
-        record.fromName,
-        record.toEmail,
-        record.subject,
-        record.textContent,
-        record.htmlContent,
-        record.textPreview,
-        record.receivedAt,
-        record.sentAt,
-        record.hasAttachments,
-        record.attachmentCount,
-        record.headersJson,
-        record.createdAt,
-      )
-      .run();
+    ).bind(
+      record.id,
+      record.messageId,
+      record.fromEmail,
+      record.fromName,
+      record.toEmail,
+      record.subject,
+      record.textContent,
+      record.htmlContent,
+      record.textPreview,
+      record.receivedAt,
+      record.sentAt,
+      record.hasAttachments,
+      record.attachmentCount,
+      record.headersJson,
+      record.createdAt,
+    );
+
+    await statement.run();
 
     return { inserted: true, duplicateMessageId: false };
   } catch (error) {

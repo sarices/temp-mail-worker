@@ -34,21 +34,6 @@ Current design principles:
 
 If you need a lightweight mail-capture backend, this repository is a practical starting point. If you need a complete email platform, the current scope is intentionally narrower.
 
-## Preview
-
-No official screenshots are included yet. Before publishing publicly, place assets in `docs/screenshots/` and replace the placeholders below:
-
-```md
-![API List](docs/screenshots/api-list.png)
-![API Detail](docs/screenshots/api-detail.png)
-```
-
-Recommended screenshots:
-
-- Worker API debugging screenshots
-- Cloudflare Dashboard / Email Routing setup screenshots with sensitive values masked
-- Email list / detail API response screenshots
-
 ## Features
 
 - Inbound email handling via Email Worker

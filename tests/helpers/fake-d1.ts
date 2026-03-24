@@ -21,7 +21,11 @@ class FakePreparedStatement {
   }
 
   async run(): Promise<{ meta: { changes: number } }> {
-    return this.db.executeRun(this.sql, this.values);
+    try {
+      return await this.db.executeRun(this.sql, this.values);
+    } catch (error) {
+      return await Promise.reject(error);
+    }
   }
 
   async all<T>(): Promise<{ results: T[] }> {

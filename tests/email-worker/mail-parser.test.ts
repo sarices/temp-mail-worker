@@ -34,7 +34,7 @@ describe("parseInboundEmail", () => {
     const raw = [
       "From: Alice <Alice@Example.com>",
       "To: Bob <Bob@Example.com>",
-      "Subject: 测试邮件",
+      "Subject: test mail",
       "Date: Tue, 24 Mar 2026 10:00:00 +0000",
       "Message-ID: <msg-001@example.com>",
       "Content-Type: text/plain; charset=utf-8",
@@ -46,7 +46,7 @@ describe("parseInboundEmail", () => {
       createMessage(raw, {
         from: "Alice <Alice@Example.com>",
         to: "Bob <Bob@Example.com>",
-        subject: "测试邮件",
+        subject: "test mail",
         date: "Tue, 24 Mar 2026 10:00:00 +0000",
         "message-id": "<msg-001@example.com>",
       }),
@@ -54,7 +54,7 @@ describe("parseInboundEmail", () => {
 
     expect(parsed.fromEmail).toBe("alice@example.com");
     expect(parsed.toEmail).toBe("bob@example.com");
-    expect(parsed.subject).toBe("测试邮件");
+    expect(parsed.subject).toBe("test mail");
     expect(parsed.textPreview).toContain("这是一封测试邮件");
     expect(parsed.messageId).toBe("<msg-001@example.com>");
     expect(parsed.attachmentCount).toBe(0);

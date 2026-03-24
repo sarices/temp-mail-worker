@@ -40,7 +40,7 @@ describe("handleEmail 集成", () => {
     const raw = [
       "From: Alice <Alice@Example.com>",
       "To: Bob <Bob@Example.com>",
-      "Subject: 测试邮件",
+      "Subject: test mail",
       "Date: Tue, 24 Mar 2026 10:00:00 +0000",
       "Message-ID: <msg-insert@example.com>",
       "Content-Type: text/plain; charset=utf-8",
@@ -52,7 +52,7 @@ describe("handleEmail 集成", () => {
       createMessage(raw, {
         from: "Alice <Alice@Example.com>",
         to: "Bob <Bob@Example.com>",
-        subject: "测试邮件",
+        subject: "test mail",
         date: "Tue, 24 Mar 2026 10:00:00 +0000",
         "message-id": "<msg-insert@example.com>",
       }),
@@ -75,7 +75,7 @@ describe("handleEmail 集成", () => {
     const raw = [
       "From: Alice <Alice@Example.com>",
       "To: Bob <Bob@Example.com>",
-      "Subject: 无 Message-ID",
+      "Subject: no-message-id",
       "Content-Type: text/plain; charset=utf-8",
       "",
       "没有 Message-ID 也应允许入库。",
@@ -85,7 +85,7 @@ describe("handleEmail 集成", () => {
       createMessage(raw, {
         from: "Alice <Alice@Example.com>",
         to: "Bob <Bob@Example.com>",
-        subject: "无 Message-ID",
+        subject: "no-message-id",
       }),
       env,
     );
@@ -107,7 +107,7 @@ describe("handleEmail 集成", () => {
     const raw = [
       "From: Alice <Alice@Example.com>",
       "To: Bob <Bob@Example.com>",
-      "Subject: 重复邮件",
+      "Subject: duplicate-mail",
       "Message-ID: <dup-entry@example.com>",
       "Content-Type: text/plain; charset=utf-8",
       "",
@@ -118,7 +118,7 @@ describe("handleEmail 集成", () => {
       createMessage(raw, {
         from: "Alice <Alice@Example.com>",
         to: "Bob <Bob@Example.com>",
-        subject: "重复邮件",
+        subject: "duplicate-mail",
         "message-id": "<dup-entry@example.com>",
       }),
       env,
@@ -127,7 +127,7 @@ describe("handleEmail 集成", () => {
       createMessage(raw, {
         from: "Alice <Alice@Example.com>",
         to: "Bob <Bob@Example.com>",
-        subject: "重复邮件",
+        subject: "duplicate-mail",
         "message-id": "<dup-entry@example.com>",
       }),
       env,
@@ -148,7 +148,7 @@ describe("handleEmail 集成", () => {
     const raw = [
       "From: Alice <alice@example.com>",
       "To: Bob <bob@example.com>",
-      "Subject: 附件邮件",
+      "Subject: attachment-mail",
       "MIME-Version: 1.0",
       "Message-ID: <attachment@example.com>",
       `Content-Type: multipart/mixed; boundary="${boundary}"`,
@@ -171,7 +171,7 @@ describe("handleEmail 集成", () => {
       createMessage(raw, {
         from: "Alice <alice@example.com>",
         to: "Bob <bob@example.com>",
-        subject: "附件邮件",
+        subject: "attachment-mail",
         "message-id": "<attachment@example.com>",
       }),
       env,
